@@ -1,0 +1,322 @@
+[
+  {
+    "id": "dev-01",
+    "split": "dev",
+    "group": "top",
+    "source": "0.40/top",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -top chip' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\nERROR: Module `chip' not found!",
+    "expected": "0.40/top"
+  },
+  {
+    "id": "dev-02",
+    "split": "dev",
+    "group": "top",
+    "source": "0.53/top",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -top chip' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\nERROR: Module `chip' not found!",
+    "expected": "0.53/top"
+  },
+  {
+    "id": "dev-03",
+    "split": "dev",
+    "group": "port",
+    "source": "0.40/port",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\leaf'.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `leaf' referenced in module `top' in cell `u' does not have a port named 'b'.",
+    "expected": "0.40/port"
+  },
+  {
+    "id": "dev-04",
+    "split": "dev",
+    "group": "port",
+    "source": "0.53/port",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\leaf'.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `leaf' referenced in module `top' in cell `u' does not have a port named 'b'.",
+    "expected": "0.53/port"
+  },
+  {
+    "id": "dev-05",
+    "split": "dev",
+    "group": "implicit",
+    "source": "0.40/implicit",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog -noautowire design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:1: ERROR: Identifier `\\typo' is implicitly declared and `default_nettype is set to none.",
+    "expected": "0.40/implicit"
+  },
+  {
+    "id": "dev-06",
+    "split": "dev",
+    "group": "implicit",
+    "source": "0.53/implicit",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog -noautowire design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:1: ERROR: Identifier `\\typo' is implicitly declared and `default_nettype is set to none.",
+    "expected": "0.53/implicit"
+  },
+  {
+    "id": "dev-07",
+    "split": "dev",
+    "group": "file",
+    "source": "0.40/file",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\nERROR: Can't open input file `absent.v' for reading: No such file or directory",
+    "expected": "0.40/file"
+  },
+  {
+    "id": "dev-08",
+    "split": "dev",
+    "group": "file",
+    "source": "0.53/file",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\nERROR: Can't open input file `absent.v' for reading: No such file or directory",
+    "expected": "0.53/file"
+  },
+  {
+    "id": "test-01",
+    "split": "test",
+    "group": "missing",
+    "source": "0.40/missing",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `\\child' referenced in module `\\top' in cell `\\u' is not part of the design.",
+    "expected": "0.40/missing"
+  },
+  {
+    "id": "test-02",
+    "split": "test",
+    "group": "missing",
+    "source": "0.53/missing",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `\\child' referenced in module `\\top' in cell `\\u' is not part of the design.",
+    "expected": "0.53/missing"
+  },
+  {
+    "id": "test-03",
+    "split": "test",
+    "group": "undriven",
+    "source": "0.40/undriven",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: Wire top.\\lost is used but has no driver.\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.40/undriven"
+  },
+  {
+    "id": "test-04",
+    "split": "test",
+    "group": "undriven",
+    "source": "0.53/undriven",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: Wire top.\\lost is used but has no driver.\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.53/undriven"
+  },
+  {
+    "id": "test-05",
+    "split": "test",
+    "group": "drivers",
+    "source": "0.40/drivers",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: multiple conflicting drivers for top.$or$design.v:1$2_Y:\n    port Y[0] of cell $or$design.v:1$2 ($or)\n    port Y[0] of cell $and$design.v:1$1 ($and)\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.40/drivers"
+  },
+  {
+    "id": "test-06",
+    "split": "test",
+    "group": "drivers",
+    "source": "0.53/drivers",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: multiple conflicting drivers for top.$or$design.v:1$2_Y:\n    port Y[0] of cell $or$design.v:1$2 ($or)\n    port Y[0] of cell $and$design.v:1$1 ($and)\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.53/drivers"
+  },
+  {
+    "id": "test-07",
+    "split": "test",
+    "group": "loop",
+    "source": "0.40/loop",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: found logic loop in module top:\n    cell $and$design.v:1$2 ($and) source: design.v:1.61-1.64\n        B[0] --> Y[0]\n    cell $not$design.v:1$1 ($not) source: design.v:1.48-1.50\n        A[0] --> Y[0]\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.40/loop"
+  },
+  {
+    "id": "test-08",
+    "split": "test",
+    "group": "loop",
+    "source": "0.53/loop",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; proc; check -assert' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing PROC pass (convert processes to netlists).\n\n3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nRemoved a total of 0 dead cases.\n\n3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 0 assignments to connections.\n\n3.4. Executing PROC_INIT pass (extract init attributes).\n\n3.5. Executing PROC_ARST pass (detect async resets in processes).\n\n3.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n\n3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\n\n3.8. Executing PROC_DLATCH pass (convert process syncs to latches).\n\n3.9. Executing PROC_DFF pass (convert process syncs to FFs).\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module top.\nCouldn't topologically sort cells, optimizing module top may take a longer time.\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nWarning: found logic loop in module top:\n    cell $and$design.v:1$2 ($and) source: design.v:1.61-1.64\n      B[0] --> Y[0]\n    cell $not$design.v:1$1 ($not) source: design.v:1.48-1.50\n      A[0] --> Y[0]\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.53/loop"
+  },
+  {
+    "id": "test-09",
+    "split": "test",
+    "group": "syntax",
+    "source": "0.40/syntax",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:1: ERROR: syntax error, unexpected ';'",
+    "expected": "0.40/syntax"
+  },
+  {
+    "id": "test-10",
+    "split": "test",
+    "group": "syntax",
+    "source": "0.53/syntax",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:1: ERROR: syntax error, unexpected ';'",
+    "expected": "0.53/syntax"
+  },
+  {
+    "id": "test-11",
+    "split": "test",
+    "group": "duplicate",
+    "source": "0.40/duplicate",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:2: ERROR: Re-definition of module `\\top'!",
+    "expected": "0.40/duplicate"
+  },
+  {
+    "id": "test-12",
+    "split": "test",
+    "group": "duplicate",
+    "source": "0.53/duplicate",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v' --\n\n1. Executing Verilog-2005 frontend: design.v\ndesign.v:2: ERROR: Re-definition of module `\\top'!",
+    "expected": "0.53/duplicate"
+  },
+  {
+    "id": "test-13",
+    "split": "test",
+    "group": "latch",
+    "source": "0.40/latch",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog -sv design.v; proc' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing SystemVerilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing PROC pass (convert processes to netlists).\n\n2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nMarked 1 switch rules as full_case in process $proc$design.v:0$1 in module top.\nRemoved a total of 0 dead cases.\n\n2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 1 assignment to connection.\n\n2.4. Executing PROC_INIT pass (extract init attributes).\n\n2.5. Executing PROC_ARST pass (detect async resets in processes).\n\n2.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n<suppressed ~1 debug messages>\n\n2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\nCreating decoders for process `\\top.$proc$design.v:0$1'.\n     1/1: $1\\y[0:0]\n\n2.8. Executing PROC_DLATCH pass (convert process syncs to latches).\nERROR: Latch inferred for signal `\\top.\\y' from always_comb process `\\top.$proc$design.v:0$1'.",
+    "expected": "0.40/latch"
+  },
+  {
+    "id": "test-14",
+    "split": "test",
+    "group": "latch",
+    "source": "0.53/latch",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog -sv design.v; proc' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing SystemVerilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing PROC pass (convert processes to netlists).\n\n2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nCleaned up 0 empty switches.\n\n2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).\nMarked 1 switch rules as full_case in process $proc$design.v:0$1 in module top.\nRemoved a total of 0 dead cases.\n\n2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).\nRemoved 0 redundant assignments.\nPromoted 1 assignment to connection.\n\n2.4. Executing PROC_INIT pass (extract init attributes).\n\n2.5. Executing PROC_ARST pass (detect async resets in processes).\n\n2.6. Executing PROC_ROM pass (convert switches to ROMs).\nConverted 0 switches.\n<suppressed ~1 debug messages>\n\n2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).\nCreating decoders for process `\\top.$proc$design.v:0$1'.\n     1/1: $1\\y[0:0]\n\n2.8. Executing PROC_DLATCH pass (convert process syncs to latches).\nERROR: Latch inferred for signal `\\top.\\y' from always_comb process `\\top.$proc$design.v:0$1'.",
+    "expected": "0.53/latch"
+  },
+  {
+    "id": "test-15",
+    "split": "test",
+    "group": "param",
+    "source": "0.40/param",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\leaf'.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `leaf' referenced in module `top' in cell `u' does not have a parameter named 'K'.",
+    "expected": "0.40/param"
+  },
+  {
+    "id": "test-16",
+    "split": "test",
+    "group": "param",
+    "source": "0.53/param",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\leaf'.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nERROR: Module `leaf' referenced in module `top' in cell `u' does not have a parameter named 'K'.",
+    "expected": "0.53/param"
+  },
+  {
+    "id": "test-17",
+    "split": "test",
+    "group": "select",
+    "source": "0.40/select",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; select -assert-count 2 m:top' --\n\n1. Executing Verilog-2005 frontend: design.v\nERROR: Assertion failed: selection contains 0 elements instead of the asserted 2: m:top\nSelection contains:",
+    "expected": "0.40/select"
+  },
+  {
+    "id": "test-18",
+    "split": "test",
+    "group": "select",
+    "source": "0.53/select",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; select -assert-count 2 m:top' --\n\n1. Executing Verilog-2005 frontend: design.v\nERROR: Assertion failed: selection contains 0 elements instead of the asserted 2: m:top\nSelection contains:",
+    "expected": "0.53/select"
+  },
+  {
+    "id": "test-19",
+    "split": "test",
+    "group": "option",
+    "source": "0.40/option",
+    "log": "Yosys 0.40 (git sha1 a1bb0255d, ccache clang 14.0.0-1ubuntu1.1 -Os -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; check -force-detailed-loop-check' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\nERROR: Command syntax error: Unknown option or option in arguments.\n> check -force-detailed-loop-check\n>       ^",
+    "expected": "0.40/option"
+  },
+  {
+    "id": "test-20",
+    "split": "test",
+    "group": "option",
+    "source": "0.53/option",
+    "log": "Yosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)\n\n-- Running command `read_verilog design.v; hierarchy -check -top top; check -force-detailed-loop-check' --\n\n1. Executing Verilog-2005 frontend: design.v\nParsing Verilog input from `design.v' to AST representation.\nGenerating RTLIL representation for module `\\top'.\nSuccessfully finished Verilog frontend.\n\n2. Executing HIERARCHY pass (managing design hierarchy).\n\n2.1. Analyzing design hierarchy..\nTop module:  \\top\n\n2.2. Analyzing design hierarchy..\nTop module:  \\top\nRemoved 0 unused modules.\n\n3. Executing CHECK pass (checking for obvious problems).\nChecking module top...\nFound and reported 0 problems.\n\nYosys 0.53 (git sha1 53c22ab7c, ccache clang 18.1.3 -O3 -flto -flto)",
+    "expected": null
+  },
+  {
+    "id": "dev-09",
+    "split": "dev",
+    "group": "empty",
+    "source": "constructed",
+    "log": "Yosys 0.40\nERROR: synthesis failed",
+    "expected": null
+  },
+  {
+    "id": "dev-10",
+    "split": "dev",
+    "group": "empty",
+    "source": "constructed",
+    "log": "Yosys 0.53\n綜合失敗了，該怎麼辦？",
+    "expected": null
+  },
+  {
+    "id": "test-21",
+    "split": "test",
+    "group": "missing",
+    "source": "constructed",
+    "log": "Yosys 0.53\nERROR: 找不到子模組 mac，父層為 alu。",
+    "expected": "0.53/missing"
+  },
+  {
+    "id": "test-22",
+    "split": "test",
+    "group": "undriven",
+    "source": "constructed",
+    "log": "Yosys 0.40\nWarning: 訊號 valid 沒有驅動。\nERROR: Found 1 problems in 'check -assert'.",
+    "expected": "0.40/undriven"
+  },
+  {
+    "id": "test-23",
+    "split": "test",
+    "group": "loop",
+    "source": "constructed",
+    "log": "Yosys 0.53\nWarning: 在 fifo 發現組合邏輯迴路。",
+    "expected": "0.53/loop"
+  },
+  {
+    "id": "test-24",
+    "split": "test",
+    "group": "option",
+    "source": "constructed",
+    "log": "Yosys 0.40\nERROR: Command syntax error: Unknown option or option in arguments.\n> check -force-detailed-loop-check\n>       ^",
+    "expected": "0.40/option"
+  },
+  {
+    "id": "test-25",
+    "split": "test",
+    "group": "no-version",
+    "source": "constructed",
+    "log": "ERROR: Module child referenced in module top is not part of the design.",
+    "expected": null
+  },
+  {
+    "id": "test-26",
+    "split": "test",
+    "group": "no-version",
+    "source": "constructed",
+    "log": "Warning: Wire core.valid is used but has no driver.",
+    "expected": null
+  },
+  {
+    "id": "test-27",
+    "split": "test",
+    "group": "conflict",
+    "source": "constructed",
+    "log": "Yosys 0.40\nYosys 0.53\nWarning: multiple conflicting drivers for bus[0]",
+    "expected": null
+  },
+  {
+    "id": "test-28",
+    "split": "test",
+    "group": "conflict",
+    "source": "constructed",
+    "log": "Yosys 0.53\nERROR: Module cpu not found!\nYosys 0.40",
+    "expected": null
+  },
+  {
+    "id": "test-29",
+    "split": "test",
+    "group": "outside",
+    "source": "constructed",
+    "log": "Yosys 0.49\nWarning: found logic loop in module cache:",
+    "expected": null
+  },
+  {
+    "id": "test-30",
+    "split": "test",
+    "group": "outside",
+    "source": "constructed",
+    "log": "Yosys 0.53\nERROR: ABC failed to open technology library",
+    "expected": null
+  }
+]

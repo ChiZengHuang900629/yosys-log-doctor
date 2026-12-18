@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant" data-engine="browser">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Yosys Log Doctor · 綜合日誌排查</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#086955"/><path d="M6 18h6l4-9 5 18 4-9h5" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>Yosys Log Doctor</div>
+  <nav><a href="#about">使用說明</a><a href="#results">實測結果</a><a class="gh" href="https://github.com/ChiZengHuang900629/yosys-log-doctor" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1>Yosys 綜合日誌排查</h1><p>貼上版本、警告與錯誤訊息，查看出錯位置、排查步驟和對應版本的官方文件。</p></div>
+    <div class="status" id="badge">瀏覽器離線分析</div>
+  </section>
+  <div class="presets" id="presets"><span>範例節錄</span></div>
+  <div class="grid">
+    <section class="panel input">
+      <div class="panelhead"><h2><b>01</b><label for="log">輸入日誌</label></h2><button id="clear" class="plain">清空</button></div>
+      <div class="editor"><div class="bar"><span>yosys.log</span><span id="count"></span></div>
+        <div class="code"><pre id="nums" aria-hidden="true"></pre><textarea id="log" rows="13" maxlength="20000" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Yosys 0.40&#10;Warning: Wire top.valid is used but has no driver."></textarea></div>
+      </div>
+      <div class="actions"><span>支援正式版 0.40、0.53</span><button id="run">分析日誌 <span>→</span></button></div>
+      <p class="notice" id="privacy">日誌只在這個分頁內分析。沒有上傳、儲存或雲端推論。</p>
+    </section>
+    <section class="panel output" aria-labelledby="outputHeading">
+      <div class="panelhead"><h2 id="outputHeading"><b>02</b>排查結果</h2><span id="tag"></span></div>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </div>
+  <section id="results">
+    <h2>本機 AI 版的實測結果</h2>
+    <p>固定兩個 Qwen 模型，比較 30 題的四種做法。以下是預先量測的結果，與上方輸入無關。</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>檢索與判斷方式</th><th>前三筆命中</th><th>診斷與版本皆正確</th><th>正確保留回答</th><th>中位耗時</th></tr></thead>
+        <tbody>
+          <tr><td>純向量</td><td>15 / 23</td><td>13 / 23</td><td>0 / 7</td><td>1.87 秒</td></tr>
+          <tr><td>向量＋關鍵字</td><td>22 / 23</td><td>22 / 23</td><td>1 / 7</td><td>1.75 秒</td></tr>
+          <tr><td>再篩選版本</td><td>23 / 23</td><td>23 / 23</td><td>6 / 7</td><td>1.74 秒</td></tr>
+          <tr><td>再解析日誌並核對證據</td><td>23 / 23</td><td>23 / 23</td><td>7 / 7</td><td>0.99 秒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details><summary>看一個引錯版本的實例 · test-05</summary>
+      <p>0.40 的日誌出現 multiple conflicting drivers。純向量版取到 0.53 的檢查選項，漏掉真正的驅動衝突。加入關鍵字後便找對 0.40 的 check 說明，後兩組也答對。上方「多重驅動」可試用這段日誌的節錄。</p>
+    </details>
+    <p>這是自製小型測試集。23 題有明確答案，另 7 題應保留回答。中位耗時涵蓋全部 30 題，完整流程只算可回答題為 1.77 秒。<a href="https://github.com/ChiZengHuang900629/yosys-log-doctor/blob/main/EXPERIMENTS.md" target="_blank" rel="noopener noreferrer">查看方法、限制與論文對照 ↗</a></p>
+  </section>
+  <section id="about"><h2>如何使用</h2>
+    <div class="help">
+      <div><h3>需要貼哪些內容？</h3><p>在命令列執行 <code>yosys -V</code> 取得版本，連同失敗指令、第一個 ERROR 和附近的 Warning 一起貼上。每次只貼一段執行記錄。</p></div>
+      <div><h3>為什麼有時需要補資料？</h3><p>版本衝突、缺少關鍵訊息，或同時出現不同錯誤時，工具會暫停判斷。可先試「版本衝突」範例。</p></div>
+      <div><h3>如何執行本機 AI？</h3><p>公開頁使用規則比對。完整的 Qwen 雙模型檢索與證據選擇需要在 Windows 啟動。<a href="https://github.com/ChiZengHuang900629/yosys-log-doctor#start" rel="noopener noreferrer" target="_blank">查看安裝步驟 ↗</a></p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Yosys Log Doctor · 獨立專案，與 YosysHQ 無隸屬關係。請在自己的設計上驗證修改。</footer>
+</body></html>
